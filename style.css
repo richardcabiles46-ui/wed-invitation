@@ -130,7 +130,7 @@ body.envelope-locked {
 
 /* Opening Reveal Animation */
 .envelope-opening #envelope-content {
-  transform: scale(1.04) translateY(-24px);
+  transform: none;
   opacity: 0;
 }
 
@@ -147,11 +147,13 @@ body.envelope-locked {
 }
 
 body {
-  display: grid;
-  place-items: center;
-  min-height: 100vh;
-  background-color: #111;
-  overflow: hidden;
+  display: block;
+  margin: 0 auto;
+  max-with: 100%;
+  height: auto;
+  transform: none;
+  animation: none;
+  
 }
 
 /* 1. Sets the 3D depth for the viewer */
