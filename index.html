@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chad & Mich | March 18, 2027</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: { DEFAULT: '#5A1826', light: '#722F37', dark: '#3F0F1A', soft: '#F4EAEB' },
+            olive: { DEFAULT: '#4A5D23', light: '#5F7530', dark: '#364518', soft: '#EFF2E9' },
+            ivory: { DEFAULT: '#FAFBF5', warm: '#F3EFE8', card: '#FFFFFF' },
+            champagne: { DEFAULT: '#C5A059', light: '#DFC5BE' },
+            charcoal: '#2C2827'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Link sa iyong hiwalay na CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-burgundy selection:text-white">
+
+    <!-- WEDDING OPENING VIDEO OVERLAY -->
+  <div id="envelope-overlay" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#1E1215] overflow-hidden transition-opacity duration-700">
+    
+    <!-- MP4 Opening Animation -->
+    <video
+      id="opening-video"
+      src="video/opening.mp4"
+      class="w-full h-full object-cover"
+      autoplay
+      muted
+      playsinline
+    ></video>
+
+    <!-- Optional Enter / Skip Button sa ibaba -->
+    <button
+      id="enter-site-btn"
+      type="button"
+      onclick="openInvitation()"
+      class="fixed bottom-8 z-20 px-7 py-2.5 rounded-full bg-[#FAFBF5]/90 text-[#5A1826] border border-[#C5A059] text-xs uppercase tracking-[0.28em] font-semibold shadow-lg hover:bg-[#5A1826] hover:text-[#FAFBF5] transition-all duration-300 cursor-pointer"
+    >
+      Enter Invitation
+    </button>
+
+  </div>
+
+
+  <!-- NAVIGATION BAR -->
+  <nav class="fixed top-0 w-full z-50 bg-ivory/90 backdrop-blur-md border-b border-champagne/20">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="font-serif text-2xl font-bold text-burgundy tracking-wider">C & M</a>
+      
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-8 text-xs uppercase tracking-widest font-semibold text-charcoal/80">
+        <a href="#details" class="hover:text-burgundy transition">Details</a>
+        <a href="#gallery" class="hover:text-burgundy transition">our Moments</a>
+        <a href="#entourage" class="hover:text-burgundy transition">Entourage</a>
+        <a href="#attire" class="hover:text-burgundy transition">Attire</a>
+        <a href="#rsvp" class="text-burgundy border-b border-burgundy pb-0.5">RSVP</a>
+      </div>
+
+      <!-- Mobile Dropdown Button -->
+      <button id="menu-btn" class="md:hidden text-burgundy focus:outline-none text-2xl">☰</button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory border-b border-champagne/20 px-6 py-4 space-y-3 text-center text-sm uppercase tracking-widest font-medium">
+      <a href="#details" class="block py-2 hover:text-burgundy">Details</a>
+      <a href="#gallery" class="block py-2 hover:text-burgundy">our Moments</a>
+      <a href="#entourage" class="block py-2 hover:text-burgundy">Entourage</a>
+      <a href="#attire" class="block py-2 hover:text-burgundy">Attire</a>
+      <a href="#rsvp" class="block py-2 text-burgundy font-bold">RSVP</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="relative min-h-screen flex items-center justify-center text-center px-6 pt-16 overflow-hidden bg-gradient-to-b from-burgundy/10 to-ivory">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    
+    <div class="relative z-10 max-w-3xl mx-auto space-y-6 animate-fade-in">
+      <p class="uppercase tracking-[0.3em] text-xs md:text-sm text-champagne font-semibold">Together With Their Families</p>
+      <h1 class="font-serif text-6xl md:text-8xl text-burgundy font-bold tracking-tight">C & M</h1>
+      <div class="w-28 h-[2px] gold-shimmer mx-auto rounded-full"></div>
+      <p class="font-serif text-xl md:text-2xl text-olive-dark italic">March 18, 2027 • Tubao Church, La Union</p>
+      
+      <!-- Countdown Timer -->
+      <div id="countdown" class="grid grid-cols-4 gap-3 md:gap-4 max-w-md mx-auto pt-6">
+        <div class="bg-white/85 backdrop-blur p-3 rounded-xl shadow-sm border border-champagne/20 card-hover">
+          <span id="days" class="font-serif text-3xl font-bold text-burgundy block">00</span>
+          <span class="text-[10px] md:text-xs uppercase tracking-wider text-charcoal/60">Days</span>
+        </div>
+        <div class="bg-white/85 backdrop-blur p-3 rounded-xl shadow-sm border border-champagne/20 card-hover">
+          <span id="hours" class="font-serif text-3xl font-bold text-burgundy block">00</span>
+          <span class="text-[10px] md:text-xs uppercase tracking-wider text-charcoal/60">Hours</span>
+        </div>
+        <div class="bg-white/85 backdrop-blur p-3 rounded-xl shadow-sm border border-champagne/20 card-hover">
+          <span id="minutes" class="font-serif text-3xl font-bold text-burgundy block">00</span>
+          <span class="text-[10px] md:text-xs uppercase tracking-wider text-charcoal/60">Mins</span>
+        </div>
+        <div class="bg-white/85 backdrop-blur p-3 rounded-xl shadow-sm border border-champagne/20 card-hover">
+          <span id="seconds" class="font-serif text-3xl font-bold text-burgundy block">00</span>
+          <span class="text-[10px] md:text-xs uppercase tracking-wider text-charcoal/60">Secs</span>
+        </div>
+      </div>
+
+      <div class="pt-6">
+        <a href="#rsvp" class="inline-block px-8 py-3 bg-burgundy text-white text-xs uppercase tracking-widest rounded-full hover:bg-burgundy-dark transition shadow-lg">Confirm Attendance</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CEREMONY & RECEPTION DETAILS -->
+  <section id="details" class="py-20 px-6 max-w-5xl mx-auto">
+    <div class="text-center mb-16 space-y-4 reveal">
+      <p class="uppercase tracking-[0.25em] text-xs text-olive font-semibold">When & Where</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-burgundy">Ceremony & Reception</h2>
+      <p class="text-charcoal/70 max-w-lg mx-auto text-sm md:text-base">Join us as we exchange vows and celebrate the beginning of our forever.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Ceremony -->
+      <div class="bg-white p-8 rounded-2xl shadow-md border border-olive/15 text-center space-y-4 reveal reveal-delay-1 card-hover">
+        <div class="w-12 h-12 bg-olive-soft text-olive rounded-full flex items-center justify-center mx-auto text-xl animate-float">⛪</div>
+        <h3 class="font-serif text-2xl text-burgundy font-bold">The Ceremony</h3>
+        <p class="text-charcoal/90 font-semibold">Tubao Church</p>
+        <p class="text-sm text-charcoal/60">Tubao, La Union<br>March 18, 2027 • 3:00 PM</p>
+        <a href="https://maps.google.com/?q=Tubao+Church+La+Union" target="_blank" class="inline-block mt-4 px-6 py-2.5 bg-olive text-white text-xs uppercase tracking-wider rounded-full hover:bg-olive-dark transition">Open in Google Maps</a>
+      </div>
+
+      <!-- Reception -->
+      <div class="bg-white p-8 rounded-2xl shadow-md border border-olive/15 text-center space-y-4 reveal reveal-delay-2 card-hover">
+        <div class="w-12 h-12 bg-burgundy-soft text-burgundy rounded-full flex items-center justify-center mx-auto text-xl animate-float-delayed">🍷</div>
+        <h3 class="font-serif text-2xl text-burgundy font-bold">The Reception</h3>
+        <p class="text-charcoal/90 font-semibold">Reception Venue</p>
+        <p class="text-sm text-charcoal/60">Details to follow<br>Immediately following the ceremony</p>
+        <span class="inline-block mt-4 px-6 py-2.5 bg-burgundy-soft text-burgundy text-xs uppercase tracking-wider rounded-full font-semibold">Dinner & Celebration</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR MOMENTS / PRENUP GALLERY -->
+  <section id="gallery" class="py-20 px-6 max-w-5xl mx-auto">
+    <div class="text-center mb-12 space-y-3 reveal">
+      <p class="uppercase tracking-[0.50em] text-xs text-olive font-semibold">Captured Memories</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-burgundy">Our Moments</h2>
+      <div class="w-20 h-[1px] bg-champagne mx-auto"></div>
+    </div>
+
+    <div class="scene">
+    <div class="carousel" style="--total: 6;">
+      <div class="card" style="--i: 1;"><img src="image/imahe-1.jpg" alt="Image 1"></div>
+      <div class="card" style="--i: 2;"><img src="image/imahe-2.jpg" alt="Image 2"></div>
+      <div class="card" style="--i: 3;"><img src="image/imahe-3.jpg" alt="Image 3"></div>
+      <div class="card" style="--i: 4;"><img src="image/imahe-1.jpg" alt="Image 4"></div>
+      <div class="card" style="--i: 5;"><img src="image/imahe-2.jpg" alt="Image 5"></div>
+      <div class="card" style="--i: 6;"><img src="image/imahe-3.jpg" alt="Image 6"></div>
+    </div>
+
+  </section>
+
+  <!-- THE ENTOURAGE SECTION -->
+  <section id="entourage" class="py-20 px-6 bg-ivory-warm border-y border-champagne/20">
+    <div class="max-w-4xl mx-auto text-center space-y-12">
+      <div class="space-y-3 reveal">
+        <p class="uppercase tracking-[0.25em] text-xs text-olive font-semibold">Our Beloved</p>
+        <h2 class="font-serif text-4xl md:text-5xl text-burgundy">The Wedding Entourage</h2>
+        <div class="w-20 h-[1px] bg-champagne mx-auto"></div>
+      </div>
+
+      <!-- Parents -->
+      <div class="grid md:grid-cols-2 gap-8 reveal">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-champagne/20 card-hover">
+          <h3 class="font-serif text-xl text-burgundy font-bold mb-2">Parents of the Groom</h3>
+          <p class="text-sm text-charcoal/80">Mr. [Father's Name]</p>
+          <p class="text-sm text-charcoal/80">Mrs. [Mother's Name]</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-champagne/20 card-hover">
+          <h3 class="font-serif text-xl text-burgundy font-bold mb-2">Parents of the Bride</h3>
+          <p class="text-sm text-charcoal/80">Mr. [Father's Name]</p>
+          <p class="text-sm text-charcoal/80">Mrs. [Mother's Name]</p>
+        </div>
+      </div>
+
+      <!-- Principal Sponsors -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-champagne/20 reveal">
+        <h3 class="font-serif text-2xl text-burgundy font-bold mb-6">Principal Sponsors</h3>
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-charcoal/80">
+          <div class="space-y-2">
+            <p class="font-semibold text-olive uppercase text-xs tracking-wider mb-2">Ninong</p>
+            <p>Mr. [Principal Sponsor 1]</p>
+            <p>Mr. [Principal Sponsor 2]</p>
+            <p>Mr. [Principal Sponsor 3]</p>
+          </div>
+          <div class="space-y-2">
+            <p class="font-semibold text-olive uppercase text-xs tracking-wider mb-2">Ninang</p>
+            <p>Mrs. [Principal Sponsor 1]</p>
+            <p>Mrs. [Principal Sponsor 2]</p>
+            <p>Mrs. [Principal Sponsor 3]</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Best Man & Maid of Honor -->
+      <div class="grid md:grid-cols-2 gap-8 reveal">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-champagne/20 card-hover">
+          <h3 class="font-serif text-xl text-burgundy font-bold mb-1">Best Man</h3>
+          <p class="text-sm text-charcoal/80">[Best Man Name]</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-champagne/20 card-hover">
+          <h3 class="font-serif text-xl text-burgundy font-bold mb-1">Maid of Honor</h3>
+          <p class="text-sm text-charcoal/80">[Maid of Honor Name]</p>
+        </div>
+      </div>
+
+      <!-- Groomsmen & Bridesmaids -->
+      <div class="grid md:grid-cols-2 gap-8 reveal">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-champagne/20">
+          <h3 class="font-serif text-xl text-burgundy font-bold mb-3">Groomsmen</h3>
+          <ul class="text-sm text-charcoal/80 space-y-1.5">
+            <li>[Groomsman 1]</li>
+            <li>[Groomsman 2]</li>
+            <li>[Groomsman 3]</li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-champagne/20">
+          <h3 class="font-serif text-xl text-burgundy font-bold mb-3">Bridesmaids</h3>
+          <ul class="text-sm text-charcoal/80 space-y-1.5">
+            <li>[Bridesmaid 1]</li>
+            <li>[Bridesmaid 2]</li>
+            <li>[Bridesmaid 3]</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATTIRE & MOTIF -->
+  <section id="attire" class="py-20 px-6 max-w-4xl mx-auto text-center space-y-6 reveal">
+    <p class="uppercase tracking-[0.25em] text-xs text-olive font-semibold">Dress Code</p>
+    <h2 class="font-serif text-4xl text-burgundy">Wedding Motif & Attire</h2>
+    <p class="text-sm md:text-base text-charcoal/70 max-w-xl mx-auto">We kindly encourage our guests to wear formal or semi-formal attire in shades of our wedding colors.</p>
+    
+    <div class="flex justify-center gap-6 pt-4">
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-full bg-burgundy mx-auto shadow-md border-2 border-white"></div>
+        <span class="text-xs font-medium mt-2 block text-charcoal/80">Burgundy</span>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-full bg-olive mx-auto shadow-md border-2 border-white"></div>
+        <span class="text-xs font-medium mt-2 block text-charcoal/80">Olive Green</span>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-full bg-champagne mx-auto shadow-md border-2 border-white"></div>
+        <span class="text-xs font-medium mt-2 block text-charcoal/80">Champagne</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP SECTION -->
+  <section id="rsvp" class="py-20 px-6 bg-burgundy-soft/50">
+    <div class="max-w-xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-champagne/20 reveal">
+      <div class="text-center space-y-2 mb-8">
+        <p class="uppercase tracking-[0.25em] text-xs text-olive font-semibold">Be Our Guest</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-burgundy font-bold">RSVP</h2>
+        <p class="text-charcoal/70 text-xs md:text-sm">Kindly respond on or before February 18, 2027.</p>
+      </div>
+
+      <form id="rsvp-form" class="space-y-5">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-charcoal/70 font-semibold mb-2">Full Name</label>
+          <input type="text" id="guest-name" required placeholder="Juan Dela Cruz" class="w-full px-4 py-3 rounded-xl border border-charcoal/20 focus:outline-none focus:border-burgundy bg-ivory/50 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-charcoal/70 font-semibold mb-2">Will you attend?</label>
+          <select id="attendance" class="w-full px-4 py-3 rounded-xl border border-charcoal/20 focus:outline-none focus:border-burgundy bg-ivory/50 text-sm">
+            <option value="Joyfully Accept">Joyfully Accept</option>
+            <option value="Regretfully Decline">Regretfully Decline</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-charcoal/70 font-semibold mb-2">Number of Seats Reserved</label>
+          <select id="guests-count" class="w-full px-4 py-3 rounded-xl border border-charcoal/20 focus:outline-none focus:border-burgundy bg-ivory/50 text-sm">
+            <option value="1">1 Seat</option>
+            <option value="2">2 Seats</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-charcoal/70 font-semibold mb-2">Message for the Couple (Optional)</label>
+          <textarea id="guest-message" rows="3" placeholder="Write your wishes for Chad & Mich..." class="w-full px-4 py-3 rounded-xl border border-charcoal/20 focus:outline-none focus:border-burgundy bg-ivory/50 text-sm"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-4 bg-burgundy text-white rounded-xl font-semibold text-sm uppercase tracking-widest hover:bg-burgundy-dark transition shadow-lg">
+          Send RSVP
+        </button>
+      </form>
+
+      <!-- Confirmation Message Box -->
+      <div id="rsvp-success" class="hidden mt-6 p-4 bg-olive-soft border border-olive/30 rounded-xl text-center text-olive-dark text-sm font-medium">
+        Thank you! Your RSVP has been recorded. We can't wait to celebrate with you!
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-12 text-center text-charcoal/60 text-sm bg-ivory border-t border-champagne/20">
+    <p class="font-serif text-2xl text-burgundy font-bold mb-1">Chad & Mich</p>
+    <p class="text-xs tracking-wider uppercase text-olive mb-3">March 18, 2027 • Tubao, La Union</p>
+    <p class="text-xs">#ChadAndMichForever</p>
+  </footer>
+
+  <!-- Link sa iyong hiwalay na JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+On Tue, 17 Nov 2026, 14:21 Richard Cabiles, <richardcabiles46@gmail.com> wrote:
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chad & Mich | March 18, 2027</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: { DEFAULT: '#5A1826', light: '#722F37', dark: '#3F0F1A', soft: '#F4EAEB' },
+            olive: { DEFAULT: '#4A5D23', light: '#5F7530', dark: '#364518', soft: '#EFF2E9' },
+            ivory: { DEFAULT: '#FAFBF5', warm: '#F3EFE8', card: '#FFFFFF' },
+            champagne: { DEFAULT: '#C5A059', light: '#DFC5BE' },
+            charcoal: '#2C2827'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Link sa ating hiwalay na CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-burgundy selection:text-white">
+
+  <!-- HERO SECTION -->
+  <header class="relative min-h-screen flex items-center justify-center text-center px-6 overflow-hidden bg-gradient-to-b from-burgundy/10 to-ivory">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    
+    <div class="relative z-10 max-w-3xl mx-auto space-y-6 animate-fade-in">
+      <p class="uppercase tracking-[0.3em] text-sm text-champagne font-semibold">The Wedding Celebration</p>
+      <h1 class="font-serif text-6xl md:text-8xl text-burgundy font-bold tracking-tight">Chad & Mich</h1>
+      <div class="w-28 h-[2px] gold-shimmer mx-auto rounded-full"></div>
+      <p class="font-serif text-xl md:text-2xl text-olive-dark italic">March 18, 2027 • Tubao Church, La Union</p>
+      
+      <!-- Countdown Timer -->
+      <div id="countdown" class="grid grid-cols-4 gap-4 max-w-md mx-auto pt-8">
+        <div class="bg-white/80 backdrop-blur p-3 rounded-lg shadow-sm border border-champagne/20 card-hover">
+          <span id="days" class="font-serif text-3xl font-bold text-burgundy block">00</span>
+          <span class="text-xs uppercase tracking-wider text-charcoal/60">Days</span>
+        </div>
+        <div class="bg-white/80 backdrop-blur p-3 rounded-lg shadow-sm border border-champagne/20 card-hover">
+          <span id="hours" class="font-serif text-3xl font-bold text-burgundy block">00</span>
+          <span class="text-xs uppercase tracking-wider text-charcoal/60">Hours</span>
+        </div>
+        <div class="bg-white/80 backdrop-blur p-3 rounded-lg shadow-sm border border-champagne/20 card-hover">
+          <span id="minutes" class="font-serif text-3xl font-bold text-burgundy block">00</span>
+          <span class="text-xs uppercase tracking-wider text-charcoal/60">Mins</span>
+        </div>
+        <div class="bg-white/80 backdrop-blur p-3 rounded-lg shadow-sm border border-champagne/20 card-hover">
+          <span id="seconds" class="font-serif text-3xl font-bold text-burgundy block">00</span>
+          <span class="text-xs uppercase tracking-wider text-charcoal/60">Secs</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DETAILS SECTION -->
+  <section class="py-20 px-6 max-w-5xl mx-auto">
+    <div class="text-center mb-16 space-y-4 reveal">
+      <h2 class="font-serif text-4xl md:text-5xl text-burgundy">Ceremony & Reception</h2>
+      <p class="text-charcoal/70 max-w-lg mx-auto">We are so excited to celebrate our special day with our family and dearest friends.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Ceremony -->
+      <div class="bg-white p-8 rounded-2xl shadow-md border border-olive/10 text-center space-y-4 reveal reveal-delay-1 card-hover">
+        <div class="w-12 h-12 bg-olive-soft text-olive rounded-full flex items-center justify-center mx-auto text-xl font-serif animate-float">⛪</div>
+        <h3 class="font-serif text-2xl text-burgundy font-bold">The Ceremony</h3>
+        <p class="text-charcoal/80 font-medium">Tubao Church, La Union</p>
+        <p class="text-sm text-charcoal/60">March 18, 2027 at 3:00 PM</p>
+        <a href="https://maps.google.com" target="_blank" class="inline-block mt-4 px-6 py-2 bg-olive text-white text-sm rounded-full hover:bg-olive-dark transition">Open in Google Maps</a>
+      </div>
+
+      <!-- Reception -->
+      <div class="bg-white p-8 rounded-2xl shadow-md border border-olive/10 text-center space-y-4 reveal reveal-delay-2 card-hover">
+        <div class="w-12 h-12 bg-burgundy-soft text-burgundy rounded-full flex items-center justify-center mx-auto text-xl font-serif animate-float-delayed">🍷</div>
+        <h3 class="font-serif text-2xl text-burgundy font-bold">The Reception</h3>
+        <p class="text-charcoal/80 font-medium">To Be Announced</p>
+        <p class="text-sm text-charcoal/60">Immediately following the ceremony</p>
+        <span class="inline-block mt-4 px-6 py-2 bg-burgundy/10 text-burgundy text-sm rounded-full font-medium">Following Ceremony</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP SECTION -->
+  <section class="py-20 px-6 bg-burgundy-soft/40">
+    <div class="max-w-2xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-champagne/20 reveal">
+      <div class="text-center space-y-3 mb-8">
+        <h2 class="font-serif text-3xl md:text-4xl text-burgundy font-bold">RSVP</h2>
+        <p class="text-charcoal/70 text-sm">Please let us know if you can make it by February 18, 2027.</p>
+      </div>
+
+      <form class="space-y-6" onsubmit="event.preventDefault(); alert('Salamat sa iyong pag-respond, Chad & Mich are excited to see you!');">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-charcoal/70 font-semibold mb-2">Full Name</label>
+          <input type="text" required placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl border border-charcoal/20 focus:outline-none focus:border-burgundy bg-ivory/50">
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-charcoal/70 font-semibold mb-2">Will you attend?</label>
+          <select class="w-full px-4 py-3 rounded-xl border border-charcoal/20 focus:outline-none focus:border-burgundy bg-ivory/50">
+            <option>Joyfully Accept</option>
+            <option>Regretfully Decline</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-charcoal/70 font-semibold mb-2">Number of Guests</label>
+          <select class="w-full px-4 py-3 rounded-xl border border-charcoal/20 focus:outline-none focus:border-burgundy bg-ivory/50">
+            <option>1 Person</option>
+            <option>2 Persons</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-4 bg-burgundy text-white rounded-xl font-semibold tracking-wide hover:bg-burgundy-dark transition shadow-lg shadow-burgundy/20">
+          Confirm Attendance
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 text-center text-charcoal/60 text-sm">
+    <p class="font-serif text-lg text-burgundy mb-2">Chad & Mich</p>
+    <p>Looking forward to celebrating with you!</p>
+  </footer>
+
+  <!-- Link sa JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
